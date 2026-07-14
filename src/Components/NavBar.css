@@ -1,0 +1,19 @@
+.navbar-container{
+    display:flex;
+    flex-direction:row;
+    justify-content: space-between;
+    align-items: center;
+    background-color: aqua;
+    padding:10px;
+}
+
+
+.btns{
+    display: flex;
+    flex-direction: row;
+    gap:20px;
+    padding: 20px;
+    float : right;
+    /* background-color: #f0a4a4; */
+
+}
