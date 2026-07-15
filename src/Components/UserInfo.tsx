@@ -1,15 +1,20 @@
-import type { Form } from "../Types";
+import UserContext from "../Context/UserContext";
+import { useContext } from "react";
 
-interface UserInfoProps {
-  user: Form | null;
-}
 
-const UserInfo = ({ user }: UserInfoProps) => {
+
+const UserInfo = () => {
+
+    const {loggedInUser} = useContext(UserContext);
 
   // Hide component if no user is logged in
-  if (!user) {
+  if (!loggedInUser) {
+    console.log("No user is logged in. Hiding UserInfo component.");
     return null;
   }
+  // else{
+  //   return null;
+  // }
 
   return (
     <div className="container mt-4">
@@ -19,27 +24,27 @@ const UserInfo = ({ user }: UserInfoProps) => {
         <tbody>
           <tr>
             <th>Name</th>
-            <td>{user.name}</td>
+            <td>{loggedInUser.name}</td>
           </tr>
 
           <tr>
             <th>Username</th>
-            <td>{user.username}</td>
+            <td>{loggedInUser.username}</td>
           </tr>
 
           <tr>
             <th>Email</th>
-            <td>{user.email}</td>
+            <td>{loggedInUser.email}</td>
           </tr>
 
           <tr>
             <th>Phone</th>
-            <td>{user.phone}</td>
+            <td>{loggedInUser.phone}</td>
           </tr>
 
           <tr>
             <th>Company</th>
-            <td>{user.company}</td>
+            <td>{loggedInUser.company}</td>
           </tr>
         </tbody>
       </table>

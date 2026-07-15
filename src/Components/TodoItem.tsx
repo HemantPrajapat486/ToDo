@@ -1,4 +1,15 @@
+import { useContext } from "react";
+import UserContext from "../Context/UserContext";
+
+
 const CardForm = () => {
+
+  const {loggedInUser} = useContext(UserContext);
+
+  if(!loggedInUser){
+    // alert("Please log in and then add a task.");
+    return null;
+  }
   return (
     <div className="container mt-5">
       <div className="row justify-content-center">

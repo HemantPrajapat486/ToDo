@@ -1,21 +1,22 @@
 import NavBar from "./Components/NavBar"
 import { useState } from "react";
 import type { Form } from "./Types";
-import UserInfo from "./Components/UserInfo";
 import CardForm from "./Components/CardForm";
 import CardHeading from "./Components/CardHeading";
+import UserContext from "./Context/UserContext";
 const App = () => {
 
   const [loggedInUser, setLoggedInUser] = useState<Form | null>(null);
 
   return (
     <>
+    <UserContext.Provider value={{ loggedInUser, setLoggedInUser }}>
       <div>
-        <NavBar setLoggedInUser={setLoggedInUser} />
+        <NavBar/>
       </div>
-      <UserInfo user={loggedInUser} />
       <CardHeading />
-      <CardForm />
+      <CardForm  />
+    </UserContext.Provider>
     </>
     
   )

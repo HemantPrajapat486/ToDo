@@ -1,9 +1,10 @@
 import { useState } from "react";
 import type { Form , LoginForm } from "../Types";
+import UserContext from "../Context/UserContext";
+import { useContext } from "react";
 
 interface LoginProps {
   closeForm: () => void;
-  setLoggedInUser: React.Dispatch<React.SetStateAction<Form | null>>;
 }
 
 interface LoginErrors {
@@ -12,7 +13,9 @@ interface LoginErrors {
   password: string;
 }
 
-const Login = ({ closeForm, setLoggedInUser }: LoginProps) => {
+const Login = ({ closeForm}: LoginProps) => {
+
+  const {setLoggedInUser} = useContext(UserContext);
   const initialLogin: LoginForm = {
     username: "",
     email: "",
