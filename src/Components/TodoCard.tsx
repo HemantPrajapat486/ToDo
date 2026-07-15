@@ -7,52 +7,104 @@ interface TodoCardProps {
 }
 
 const TodoCard = ({ task }: TodoCardProps) => {
-
-  const {deleteTask} = useContext(TaskContext);
+  const { deleteTask } = useContext(TaskContext);
 
   const handleDeleteTask = () => {
     deleteTask(task.taskId);
-  }
-  
+  };
+
+  const getPriorityBadge = (priority: string) => {
+    switch (priority) {
+      case "High":
+        return "bg-danger";
+      case "Medium":
+        return "bg-warning text-dark";
+      case "Low":
+        return "bg-success";
+      default:
+        return "bg-secondary";
+    }
+  };
+
+  const getStatusBadge = (status: string) => {
+    switch (status) {
+      case "Completed":
+        return "bg-success";
+      case "In Progress":
+        return "bg-primary";
+      case "Pending":
+        return "bg-warning text-dark";
+      default:
+        return "bg-secondary";
+    }
+  };
 
   return (
-    <div className="container mt-4 border border-dark p-2 rounded">
-      <div className="card shadow-sm border-0 mb-4">
-        <div className="card-header d-flex justify-content-between align-items-center">
-          <h5 className="mb-0">{task.taskName}</h5>
+    <div className="container my-4 border border-dark rounded">
+      <div className="card shadow border-0 rounded-4">
 
-          <span className="badge bg-warning text-dark">Pending</span>
+        {/* Header */}
+        <div className="card-header bg-white">
+          <h4 className="fw-bold mb-0">{task.taskId}. {task.taskName}</h4>
         </div>
 
+        {/* Body */}
         <div className="card-body">
-          <p className="card-text">
+
+          <p className="text-muted mb-4">
             {task.description}
           </p>
 
-          <div className="row">
-            <div className="col-md-6 mb-2">
-              <strong>Last Date:</strong> {task.dueDate}
+          <div className="row g-3">
+
+            {/* Due Date */}
+            <div className="col-12 col-md-4">
+              <strong>Last Date:</strong>
+              <span className="ms-2">{task.dueDate}</span>
             </div>
 
-            <div className="col-md-6 mb-2">
+            {/* Priority */}
+            <div className="col-12 col-md-4">
               <strong>Priority:</strong>
-              <span className="badge bg-danger ms-2">{task.priority}</span>
+
+              <span
+                className={`badge ms-2 ${getPriorityBadge(task.priority)}`}
+              >
+                {task.priority}
+              </span>
             </div>
 
-            <div className="col-md-6">
+            {/* Status */}
+            <div className="col-12 col-md-4">
               <strong>Status:</strong>
-              <span className="badge bg-warning text-dark ms-2">{task.status}</span>
+
+              <span
+                className={`badge ms-2 ${getStatusBadge(task.status)}`}
+              >
+                {task.status}
+              </span>
             </div>
+
           </div>
+
         </div>
 
-        <div className="card-footer d-flex justify-content-end gap-2">
-          <button className="btn btn-warning">Edit</button>
+        {/* Footer */}
+        <div className="card-footer bg-white d-flex justify-content-end gap-2">
 
-          <button className="btn btn-danger" onClick={handleDeleteTask}>
+          <button className="btn btn-warning">
+            Edit
+          </button>
+
+          <button
+            className="btn btn-danger"
+            onClick={handleDeleteTask}
+          >
             Delete
           </button>
+
         </div>
+
       </div>
     </div>
   );

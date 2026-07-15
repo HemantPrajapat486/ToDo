@@ -34,7 +34,7 @@ const NavBar = () => {
                 className="btn btn-success"
                 onClick={() => {
                     if(isProfilePage) {
-                      navigate("/add-task");
+                      navigate("/");
                     } else {
                       navigate("/user-profile");
                     } 

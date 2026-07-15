@@ -11,7 +11,7 @@ import UserProfile from "./Pages/UserProfile";
 import AddTaskButton from "./Components/AddTaskButton";
 import NotFound from "./Pages/NotFound";
 // import TodoCard from "./Components/TodoCard";
-import TaskList from "./Components/TaskList";
+// import TaskList from "./Components/TaskList";
 import {TaskProvider} from "./Context/TaskContext";
 
 
@@ -41,7 +41,7 @@ const App = () => {
 
           </Routes>
           {/* <TodoCard/> */}
-          <TaskList/>
+          {/* <TaskList/> */}
 
 
         </TaskProvider>

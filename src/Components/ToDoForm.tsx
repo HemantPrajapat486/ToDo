@@ -26,6 +26,8 @@ const TodoForm = () => {
   const handleAddTask = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
 
+    // console.log("Adding task:", taskData);
+
     addTask(taskData); // Call the addTask function from context to add the task
 
     // const Tasks = JSON.parse(localStorage.getItem("tasks") || "[]");
@@ -168,6 +170,7 @@ const TodoForm = () => {
                   </label>
 
                   <select className="form-select" id="status" name="status" value={taskData.status} onChange={handleChange}>
+                    <option value="">Select Status</option>
                     <option value="Pending">Pending</option>
                     <option value="In Progress">In Progress</option>
                     <option value="Completed">Completed</option>

@@ -106,7 +106,7 @@ const Login = () => {
 
     setLogin(initialLogin);
 
-    navigate("/add-task-button");
+    navigate("/");
   };
 
   return (
