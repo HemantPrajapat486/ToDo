@@ -1,14 +1,68 @@
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import UserContext from "../Context/UserContext";
+import { useNavigate } from "react-router-dom";
+import TaskContext from "../Context/TaskContext";
 
 
-const CardForm = () => {
+const TodoForm = () => {
 
   const {loggedInUser} = useContext(UserContext);
 
+  const { addTask } = useContext(TaskContext);
+
+  const navigate = useNavigate();
+
+  const [taskData, setTaskData] = useState({
+    taskId: "",
+    taskName: "",
+    description: "",
+    dueDate: "",
+    priority: "",
+    status: ""
+  });
+
+
+
+  const handleAddTask = (e: React.MouseEvent<HTMLButtonElement>) => {
+    e.preventDefault();
+
+    addTask(taskData); // Call the addTask function from context to add the task
+
+    // const Tasks = JSON.parse(localStorage.getItem("tasks") || "[]");
+    // Tasks.push(taskData);
+    // localStorage.setItem("tasks", JSON.stringify(Tasks));
+
+    alert("Task added successfully!");
+    setTaskData({
+      taskId: "",
+      taskName: "",
+      description: "",
+      dueDate: "",
+      priority: "",
+      status: ""
+    });
+    
+    navigate("/"); // Navigate to the home page after adding the task
+  }
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+    const { name, value } = e.target;
+    setTaskData((prevData) => ({
+      ...prevData,
+      [name]: value,
+    }));
+  };
+
+
   if(!loggedInUser){
     // alert("Please log in and then add a task.");
-    return null;
+    return (
+      <div className="container mt-5">
+        <div className="alert alert-warning text-center">
+          Please log in to add tasks.
+        </div>
+      </div>
+    );  
   }
   return (
     <div className="container mt-5">
@@ -21,6 +75,24 @@ const CardForm = () => {
 
             <div className="card-body">
               <form>
+
+                {/* Task ID */}
+                <div className="mb-3">
+                  <label htmlFor="taskId" className="form-label">
+                    Task ID
+                  </label>
+                  <input
+                    type="text"
+                    className="form-control"
+                    id="taskId"
+                    name="taskId"
+                    placeholder="Enter task ID"
+                    value={taskData.taskId}
+                    onChange={handleChange}
+                  />
+                </div>
+
+
                 {/* Task Name */}
                 <div className="mb-3">
                   <label htmlFor="taskName" className="form-label">
@@ -32,6 +104,8 @@ const CardForm = () => {
                     id="taskName"
                     name="taskName"
                     placeholder="Enter task name"
+                    value={taskData.taskName}
+                    onChange={handleChange}
                   />
                 </div>
 
@@ -46,6 +120,8 @@ const CardForm = () => {
                     name="description"
                     rows={4}
                     placeholder="Enter task description"
+                    value={taskData.description}
+                    onChange={handleChange}
                   ></textarea>
                 </div>
 
@@ -60,6 +136,8 @@ const CardForm = () => {
                       className="form-control"
                       id="dueDate"
                       name="dueDate"
+                      value={taskData.dueDate}
+                      onChange={handleChange}
                     />
                   </div>
 
@@ -72,6 +150,8 @@ const CardForm = () => {
                       className="form-select"
                       id="priority"
                       name="priority"
+                      value={taskData.priority}
+                      onChange={handleChange}
                     >
                       <option value="">Select Priority</option>
                       <option value="High">High</option>
@@ -87,14 +167,16 @@ const CardForm = () => {
                     Status
                   </label>
 
-                  <select className="form-select" id="status" name="status">
+                  <select className="form-select" id="status" name="status" value={taskData.status} onChange={handleChange}>
                     <option value="Pending">Pending</option>
                     <option value="In Progress">In Progress</option>
                     <option value="Completed">Completed</option>
                   </select>
                 </div>
 
-                <button type="submit" className="btn btn-success w-100">
+                <button type="submit" className="btn btn-success w-100"
+                  onClick={handleAddTask}
+                >
                   Add Task
                 </button>
               </form>
@@ -106,4 +188,4 @@ const CardForm = () => {
   );
 };
 
-export default CardForm;
+export default TodoForm;

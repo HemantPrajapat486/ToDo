@@ -1,10 +1,6 @@
 import { useState } from "react";
 import type { Form } from "../Types";
-import "./SignUp.css";
-
-interface SignUpProps {
-  closeForm: () => void;
-}
+import { useNavigate } from "react-router-dom";
 
 interface FormErrors {
   name: string;
@@ -15,7 +11,10 @@ interface FormErrors {
   company: string;
 }
 
-const SignUp = ({ closeForm }: SignUpProps) => {
+const SignUp = () => {
+
+  const navigate = useNavigate();
+
   const initialForm: Form = {
     name: "",
     username: "",
@@ -140,7 +139,7 @@ const SignUp = ({ closeForm }: SignUpProps) => {
 
     setForm(initialForm);
 
-    closeForm();
+    navigate("/login");
   };
 
   return (
@@ -155,7 +154,7 @@ const SignUp = ({ closeForm }: SignUpProps) => {
               <button
                 type="button"
                 className="btn-close"
-                onClick={closeForm}
+                onClick={() => navigate("/")}
               ></button>
             </div>
 
@@ -249,7 +248,8 @@ const SignUp = ({ closeForm }: SignUpProps) => {
               <small className="text-danger">{errors.company}</small>
             </div>
 
-            <button type="submit" className="btn btn-primary w-100">
+            <button type="submit" className="btn btn-primary w-100"
+                onClick={() => navigate("/login")}>
               Sign Up
             </button>
           </form>

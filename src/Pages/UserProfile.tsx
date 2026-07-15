@@ -3,7 +3,7 @@ import { useContext } from "react";
 
 
 
-const UserInfo = () => {
+const UserProfile = () => {
 
     const {loggedInUser} = useContext(UserContext);
 
@@ -12,9 +12,7 @@ const UserInfo = () => {
     console.log("No user is logged in. Hiding UserInfo component.");
     return null;
   }
-  // else{
-  //   return null;
-  // }
+  
 
   return (
     <div className="container mt-4">
@@ -52,4 +50,4 @@ const UserInfo = () => {
   );
 };
 
-export default UserInfo;
+export default UserProfile;
