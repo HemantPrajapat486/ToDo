@@ -1,17 +1,34 @@
-import { useContext } from "react";
+import { useContext} from "react";
 import TaskContext from "../Context/TaskContext";
 import type { Task } from "../Types";
+import { useNavigate } from "react-router-dom";
 
 interface TodoCardProps {
   task: Task;
 }
 
 const TodoCard = ({ task }: TodoCardProps) => {
-  const { deleteTask } = useContext(TaskContext);
 
+  const { editingTask, deleteTask , setEditingTask } = useContext(TaskContext);
+
+  const navigate = useNavigate();
+  
   const handleDeleteTask = () => {
     deleteTask(task.taskId);
+    navigate('/');
   };
+
+  const handleEditTask = (e: React.MouseEvent<HTMLButtonElement>) => {
+    e.preventDefault();
+    // console.log("Inside Editing task:");
+    navigate('/add-task');
+    // console.log("Editing task:", task);
+    setEditingTask(editingTask);
+    console.log("Editing task:", editingTask);
+    console.log("before navigation");
+    
+    navigate('/add-task');
+  }
 
   const getPriorityBadge = (priority: string) => {
     switch (priority) {
@@ -92,7 +109,7 @@ const TodoCard = ({ task }: TodoCardProps) => {
         {/* Footer */}
         <div className="card-footer bg-white d-flex justify-content-end gap-2">
 
-          <button className="btn btn-warning">
+          <button className="btn btn-warning" onClick={(e) => handleEditTask(e)}>
             Edit
           </button>
 

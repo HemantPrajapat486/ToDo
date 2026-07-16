@@ -25,7 +25,11 @@ export interface Task {
 
 export interface TaskContextType {
   tasks: Task[];
-  setTasks: React.Dispatch<React.SetStateAction<Task[]>>;
+  setTasks: (tasks: Task[]) => void;
   addTask: (task: Task) => void;
   deleteTask: (taskId: string) => void;
+  updateTask: (updatedTask: Task) => void;
+
+  editingTask: Task | null;
+  setEditingTask: React.Dispatch<React.SetStateAction<Task | null>>;
 }

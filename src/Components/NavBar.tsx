@@ -4,6 +4,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 // import SignUp from "./SignUp";
 import "./NavBar.css";
 import UserContext from "../Context/UserContext";
+import HomeButton from "./HomeButton.tsx";
 
 const NavBar = () => {
 
@@ -30,6 +31,8 @@ const NavBar = () => {
           {/* conditional rendering based on loggedInUser */}
           {loggedInUser ? (
             <>
+              <HomeButton />
+
               <button
                 className="btn btn-success"
                 onClick={() => {

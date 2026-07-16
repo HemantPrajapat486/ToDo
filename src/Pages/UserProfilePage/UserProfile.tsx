@@ -1,11 +1,11 @@
-import UserContext from "../Context/UserContext";
+import UserContext from "../../Context/UserContext";
 import { useContext } from "react";
 
 
 
 const UserProfile = () => {
 
-    const {loggedInUser} = useContext(UserContext);
+  const {loggedInUser} = useContext(UserContext);
 
   // Hide component if no user is logged in
   if (!loggedInUser) {

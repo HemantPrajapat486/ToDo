@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { Form } from "../Types";
+import type { Form } from "../../Types";
 import { useNavigate } from "react-router-dom";
 
 interface FormErrors {
@@ -12,7 +12,6 @@ interface FormErrors {
 }
 
 const SignUp = () => {
-
   const navigate = useNavigate();
 
   const initialForm: Form = {
@@ -63,8 +62,8 @@ const SignUp = () => {
     let isValid = true;
 
     // Name
-    if (!form.name.trim()) {
-      newErrors.name = "Name is required";
+    if (!form.name.trim() || !/^[A-Za-z\s]+$/.test(form.name)) {
+      newErrors.name = "Name is required and must contain only letters and spaces";
       isValid = false;
     }
 
@@ -75,29 +74,21 @@ const SignUp = () => {
     }
 
     // Email
-    if (!form.email.trim()) {
-      newErrors.email = "Email is required";
-      isValid = false;
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
-      newErrors.email = "Invalid Email";
+    if (!form.email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
+      newErrors.email = "Please enter a valid email address";
       isValid = false;
     }
 
     // Password
-    if (!form.password.trim()) {
-      newErrors.password = "Password is required";
-      isValid = false;
-    } else if (form.password.length < 6) {
-      newErrors.password = "Password must be at least 6 characters";
+    if (!form.password.trim() || form.password.length < 6) {
+      newErrors.password = "Password is required and must be at least 6 characters";
       isValid = false;
     }
+    
 
     // Phone
-    if (!form.phone.trim()) {
-      newErrors.phone = "Phone is required";
-      isValid = false;
-    } else if (!/^[0-9]{10}$/.test(form.phone)) {
-      newErrors.phone = "Phone must be 10 digits";
+    if (!form.phone.trim() || !/^[6-9]\d{9}$/.test(form.phone)) {
+      newErrors.phone = "Please enter a valid 10-digit phone number";
       isValid = false;
     }
 
@@ -116,6 +107,10 @@ const SignUp = () => {
     e.preventDefault();
 
     if (!validateSignUpForm()) {
+      console.log(
+        "Form validation failed. Please correct the errors and try again.",
+      );
+      navigate("/sign-up");
       return;
     }
 
@@ -248,8 +243,11 @@ const SignUp = () => {
               <small className="text-danger">{errors.company}</small>
             </div>
 
-            <button type="submit" className="btn btn-primary w-100"
-                onClick={() => navigate("/login")}>
+            <button
+              type="submit"
+              className="btn btn-primary w-100"
+              onClick={() => navigate("/login")}
+            >
               Sign Up
             </button>
           </form>

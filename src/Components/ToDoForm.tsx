@@ -1,12 +1,18 @@
-import { useContext, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import UserContext from "../Context/UserContext";
 import { useNavigate } from "react-router-dom";
 import TaskContext from "../Context/TaskContext";
 
-
 const TodoForm = () => {
+  const { loggedInUser } = useContext(UserContext);
 
-  const {loggedInUser} = useContext(UserContext);
+  const { updateTask, editingTask, setEditingTask } = useContext(TaskContext);
+
+  useEffect(() => {
+    if (editingTask) {
+      setTaskData(editingTask);
+    }
+  }, [editingTask]);
 
   const { addTask } = useContext(TaskContext);
 
@@ -18,15 +24,106 @@ const TodoForm = () => {
     description: "",
     dueDate: "",
     priority: "",
-    status: ""
+    status: "",
   });
 
+  const [errors, setErrors] = useState({
+    taskId: "",
+    taskName: "",
+    description: "",
+    dueDate: "",
+    priority: "",
+    status: "",
+  });
 
+  const validateForm = () => {
+    let isValid = true;
+
+    const newErrors = {
+      taskId: "",
+      taskName: "",
+      description: "",
+      dueDate: "",
+      priority: "",
+      status: "",
+    };
+
+    // Task ID
+    if (!taskData.taskId.trim() || !/^[0-9]+$/.test(taskData.taskId)) {
+      newErrors.taskId = "Task ID is required and it must be number";
+      isValid = false;
+    }
+
+    // Task Name
+    if (!taskData.taskName.trim()) {
+      newErrors.taskName = "Task Name is required";
+      isValid = false;
+    } else if (!/^[A-Za-z\s]+$/.test(taskData.taskName)) {
+      newErrors.taskName = "Task Name should contain only letters";
+      isValid = false;
+    }
+
+    // Description
+    if (!taskData.description.trim()) {
+      newErrors.description = "Description is required";
+      isValid = false;
+    } else if (taskData.description.trim().length < 10) {
+      newErrors.description = "Description must be at least 10 characters";
+      isValid = false;
+    }
+
+    // Due Date
+    if (!taskData.dueDate) {
+      newErrors.dueDate = "Last Date is required";
+      isValid = false;
+    } else {
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+
+      const selectedDate = new Date(taskData.dueDate);
+
+      if (selectedDate < today) {
+        newErrors.dueDate = "Last Date cannot be in the past";
+        isValid = false;
+      }
+    }
+
+    // Priority
+    if (!taskData.priority) {
+      newErrors.priority = "Please select a priority";
+      isValid = false;
+    }
+
+    // Status
+    if (!taskData.status) {
+      newErrors.status = "Please select a status";
+      isValid = false;
+    }
+
+    setErrors(newErrors);
+
+    return isValid;
+  };
 
   const handleAddTask = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
 
-    // console.log("Adding task:", taskData);
+    // console.log("Adding task:");
+    // if(editingTask){
+    //   console.log(editingTask)
+    //   updateTask(taskData);
+    //   setEditingTask(taskData);
+    // }
+    // else{
+    //   console.log("Adding New task called:");
+    //   addTask(taskData);
+    // }
+
+    if (!validateForm()) {
+      alert("Please fix the errors in the form before submitting.");
+      navigate("/add-task");
+      return;
+    }
 
     addTask(taskData); // Call the addTask function from context to add the task
 
@@ -41,22 +138,31 @@ const TodoForm = () => {
       description: "",
       dueDate: "",
       priority: "",
-      status: ""
+      status: "",
     });
-    
-    navigate("/"); // Navigate to the home page after adding the task
-  }
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+    navigate("/"); // Navigate to the home page after adding the task
+  };
+
+  const handleChange = (
+    e: React.ChangeEvent<
+      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+    >,
+  ) => {
     const { name, value } = e.target;
     setTaskData((prevData) => ({
       ...prevData,
       [name]: value,
     }));
+
+    // Remove error while typing
+    setErrors((prev) => ({
+      ...prev,
+      [name]: "",
+    }));
   };
 
-
-  if(!loggedInUser){
+  if (!loggedInUser) {
     // alert("Please log in and then add a task.");
     return (
       <div className="container mt-5">
@@ -64,8 +170,9 @@ const TodoForm = () => {
           Please log in to add tasks.
         </div>
       </div>
-    );  
+    );
   }
+
   return (
     <div className="container mt-5">
       <div className="row justify-content-center">
@@ -77,7 +184,6 @@ const TodoForm = () => {
 
             <div className="card-body">
               <form>
-
                 {/* Task ID */}
                 <div className="mb-3">
                   <label htmlFor="taskId" className="form-label">
@@ -92,8 +198,8 @@ const TodoForm = () => {
                     value={taskData.taskId}
                     onChange={handleChange}
                   />
+                  <small className="text-danger">{errors.taskId}</small>
                 </div>
-
 
                 {/* Task Name */}
                 <div className="mb-3">
@@ -109,6 +215,7 @@ const TodoForm = () => {
                     value={taskData.taskName}
                     onChange={handleChange}
                   />
+                  <small className="text-danger">{errors.taskName}</small>
                 </div>
 
                 {/* Task Description */}
@@ -125,6 +232,7 @@ const TodoForm = () => {
                     value={taskData.description}
                     onChange={handleChange}
                   ></textarea>
+                  <small className="text-danger">{errors.description}</small>
                 </div>
 
                 <div className="row">
@@ -141,6 +249,7 @@ const TodoForm = () => {
                       value={taskData.dueDate}
                       onChange={handleChange}
                     />
+                    <small className="text-danger">{errors.dueDate}</small>
                   </div>
 
                   {/* Priority */}
@@ -160,6 +269,7 @@ const TodoForm = () => {
                       <option value="Medium">Medium</option>
                       <option value="Low">Low</option>
                     </select>
+                    <small className="text-danger">{errors.priority}</small>
                   </div>
                 </div>
 
@@ -169,15 +279,24 @@ const TodoForm = () => {
                     Status
                   </label>
 
-                  <select className="form-select" id="status" name="status" value={taskData.status} onChange={handleChange}>
+                  <select
+                    className="form-select"
+                    id="status"
+                    name="status"
+                    value={taskData.status}
+                    onChange={handleChange}
+                  >
                     <option value="">Select Status</option>
                     <option value="Pending">Pending</option>
                     <option value="In Progress">In Progress</option>
                     <option value="Completed">Completed</option>
                   </select>
+                  <small className="text-danger">{errors.status}</small>
                 </div>
 
-                <button type="submit" className="btn btn-success w-100"
+                <button
+                  type="submit"
+                  className="btn btn-success w-100"
                   onClick={handleAddTask}
                 >
                   Add Task

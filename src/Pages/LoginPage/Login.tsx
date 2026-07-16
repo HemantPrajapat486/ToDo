@@ -1,6 +1,6 @@
 import { useState, useContext } from "react";
-import type { Form, LoginForm } from "../Types";
-import UserContext from "../Context/UserContext";
+import type { Form, LoginForm } from "../../Types";
+import UserContext from "../../Context/UserContext";
 import { useNavigate } from "react-router-dom";
 
 interface LoginErrors {
@@ -56,16 +56,13 @@ const Login = () => {
       isValid = false;
     }
 
-    if (!login.email.trim()) {
-      newErrors.email = "Email is required";
-      isValid = false;
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(login.email)) {
-      newErrors.email = "Invalid Email";
+    if (!login.email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(login.email)) {
+      newErrors.email = "Please enter a valid email address";
       isValid = false;
     }
 
-    if (!login.password.trim()) {
-      newErrors.password = "Password is required";
+    if (!login.password.trim() || login.password.length < 6) {
+      newErrors.password = "Password is required and must be at least 6 characters";
       isValid = false;
     }
 
@@ -78,6 +75,7 @@ const Login = () => {
     e.preventDefault();
 
     if (!validateLoginForm()) {
+      alert("Please fill in all required fields correctly.");
       return;
     }
 
