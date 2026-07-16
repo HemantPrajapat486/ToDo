@@ -2,7 +2,6 @@ import UserContext from "../../Context/UserContext";
 import { useContext } from "react";
 
 
-
 const UserProfile = () => {
 
   const {loggedInUser} = useContext(UserContext);

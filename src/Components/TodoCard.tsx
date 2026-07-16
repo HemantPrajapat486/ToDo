@@ -9,7 +9,7 @@ interface TodoCardProps {
 
 const TodoCard = ({ task }: TodoCardProps) => {
 
-  const { editingTask, deleteTask , setEditingTask } = useContext(TaskContext);
+  const { deleteTask } = useContext(TaskContext);
 
   const navigate = useNavigate();
   
@@ -20,12 +20,6 @@ const TodoCard = ({ task }: TodoCardProps) => {
 
   const handleEditTask = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
-    // console.log("Inside Editing task:");
-    navigate('/add-task');
-    // console.log("Editing task:", task);
-    setEditingTask(editingTask);
-    console.log("Editing task:", editingTask);
-    console.log("before navigation");
     
     navigate('/add-task');
   }

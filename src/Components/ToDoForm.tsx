@@ -1,18 +1,10 @@
-import { useContext, useEffect, useState } from "react";
+import { useContext, useState } from "react";
 import UserContext from "../Context/UserContext";
 import { useNavigate } from "react-router-dom";
 import TaskContext from "../Context/TaskContext";
 
 const TodoForm = () => {
   const { loggedInUser } = useContext(UserContext);
-
-  const { updateTask, editingTask, setEditingTask } = useContext(TaskContext);
-
-  useEffect(() => {
-    if (editingTask) {
-      setTaskData(editingTask);
-    }
-  }, [editingTask]);
 
   const { addTask } = useContext(TaskContext);
 
@@ -127,9 +119,9 @@ const TodoForm = () => {
 
     addTask(taskData); // Call the addTask function from context to add the task
 
-    // const Tasks = JSON.parse(localStorage.getItem("tasks") || "[]");
-    // Tasks.push(taskData);
-    // localStorage.setItem("tasks", JSON.stringify(Tasks));
+    const Tasks = JSON.parse(localStorage.getItem("tasks") || "[]");
+    Tasks.push(taskData);
+    localStorage.setItem("tasks", JSON.stringify(Tasks));
 
     alert("Task added successfully!");
     setTaskData({

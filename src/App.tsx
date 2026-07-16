@@ -10,15 +10,17 @@ import TodoForm from "./Components/ToDoForm";
 import UserProfile from "./Pages/UserProfilePage/UserProfile";
 import AddTaskButton from "./Components/AddTaskButton";
 import NotFound from "./Pages/NotFoundPage/NotFound";
-// import TodoCard from "./Components/TodoCard";
-// import TaskList from "./Components/TaskList";
 import {TaskProvider} from "./Context/TaskContext";
 
 
 
 const App = () => {
 
-  const [loggedInUser, setLoggedInUser] = useState<Form | null>(null);
+  const [loggedInUser, setLoggedInUser] = useState<Form | null>(() => {
+    const user = localStorage.getItem("loggedInUser");
+
+    return user ? JSON.parse(user) : null ;
+  });
 
   return (
     <>
@@ -40,8 +42,6 @@ const App = () => {
             <Route path="*" element={<NotFound />} />
 
           </Routes>
-          {/* <TodoCard/> */}
-          {/* <TaskList/> */}
 
 
         </TaskProvider>

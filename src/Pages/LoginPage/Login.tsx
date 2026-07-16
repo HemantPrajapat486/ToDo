@@ -104,6 +104,8 @@ const Login = () => {
 
     setLogin(initialLogin);
 
+    localStorage.setItem("loggedInUser" , JSON.stringify(user))
+
     navigate("/");
   };
 

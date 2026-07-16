@@ -18,6 +18,7 @@ const NavBar = () => {
 
   const handleLogout = () => {
     setLoggedInUser(null);
+    localStorage.removeItem("loggedInUser");
     navigate("/");
   };
 

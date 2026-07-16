@@ -1,5 +1,5 @@
 import {createContext} from "react";
-import { useState, useEffect } from "react";
+import { useState} from "react";
 import type {TaskContextType , Task} from "../Types";
 
 const TaskContext = createContext<TaskContextType>({} as TaskContextType);
@@ -9,13 +9,6 @@ export function TaskProvider({children}: {children: React.ReactNode}) {
             // this fn set initial state of tasks from localStorage 
         return JSON.parse(localStorage.getItem("tasks") || "[]");   
     });
-
-    const [editingTask, setEditingTask] = useState<Task | null>(null);
-
-    useEffect(() => {
-        // this fn update localStorage whenever tasks state changes
-        localStorage.setItem("tasks", JSON.stringify(tasks));
-    }, [editingTask]);
 
     const addTask = (task: Task) => {
         // const {name , value} = e.target
@@ -36,7 +29,7 @@ export function TaskProvider({children}: {children: React.ReactNode}) {
     }
 
     return (
-        <TaskContext.Provider value={{ tasks, setTasks, addTask, deleteTask, updateTask , editingTask, setEditingTask }}>
+        <TaskContext.Provider value={{ tasks, setTasks, addTask, deleteTask, updateTask }}>
             {children}
         </TaskContext.Provider>
     );
