@@ -134,7 +134,7 @@ const SignUp = () => {
 
     setForm(initialForm);
 
-    navigate("/login");
+    navigate("/login" , {replace : true});
   };
 
   return (

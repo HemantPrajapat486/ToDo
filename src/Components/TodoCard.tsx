@@ -20,8 +20,11 @@ const TodoCard = ({ task }: TodoCardProps) => {
 
   const handleEditTask = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
-    
-    navigate('/add-task');
+    console.log("Edit called")
+    navigate('/add-task' , {
+      state : task
+    });
+    console.log("No navigation from edit")
   }
 
   const getPriorityBadge = (priority: string) => {
@@ -103,7 +106,7 @@ const TodoCard = ({ task }: TodoCardProps) => {
         {/* Footer */}
         <div className="card-footer bg-white d-flex justify-content-end gap-2">
 
-          <button className="btn btn-warning" onClick={(e) => handleEditTask(e)}>
+          <button className="btn btn-warning" onClick={handleEditTask}>
             Edit
           </button>
 

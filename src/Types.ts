@@ -30,6 +30,4 @@ export interface TaskContextType {
   deleteTask: (taskId: string) => void;
   updateTask: (updatedTask: Task) => void;
 
-  editingTask: Task | null;
-  setEditingTask: React.Dispatch<React.SetStateAction<Task | null>>;
 }

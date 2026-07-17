@@ -1,17 +1,27 @@
+import { lazy , Suspense} from "react";
+import ProtectedRoutes from "./Routes/ProtectedRoutes";
+
+
 import NavBar from "./Components/NavBar"
 import { useState } from "react";
 import type { Form } from "./Types";
 import UserContext from "./Context/UserContext";
-import Home from "./Pages/HomePage/Home";
 import { Routes, Route} from 'react-router-dom';
-import SignUp from "./Pages/SignUpPage/SignUp";
-import Login from "./Pages/LoginPage/Login";
 import TodoForm from "./Components/ToDoForm";
-import UserProfile from "./Pages/UserProfilePage/UserProfile";
 import AddTaskButton from "./Components/AddTaskButton";
-import NotFound from "./Pages/NotFoundPage/NotFound";
 import {TaskProvider} from "./Context/TaskContext";
 
+// import Home from "./Pages/HomePage/Home";
+// import SignUp from "./Pages/SignUpPage/SignUp";
+// import Login from "./Pages/LoginPage/Login";
+// import UserProfile from "./Pages/UserProfilePage/UserProfile";
+// import NotFound from "./Pages/NotFoundPage/NotFound";
+
+const Home = lazy(() => import("./Pages/HomePage/Home"))
+const SignUp = lazy(() => import("./Pages/SignUpPage/SignUp"))
+const Login = lazy(() => import("./Pages/LoginPage/Login"))
+const UserProfile = lazy(() => import("./Pages/UserProfilePage/UserProfile"))
+const NotFound = lazy(() => import("./Pages/NotFoundPage/NotFound"))
 
 
 const App = () => {
@@ -30,18 +40,31 @@ const App = () => {
 
           <NavBar/>
 
-          <Routes>  
-      
-            <Route path="/" element={<Home/>} />
-            <Route path="/sign-up" element={<SignUp/>} />
-            <Route path="/login" element={<Login/>} />
-            <Route path="/user-profile" element={<UserProfile />} />
-            <Route path="/add-task-button" element={loggedInUser ? <AddTaskButton /> : <Home />} />
-            <Route path="/add-task" element={loggedInUser ? <TodoForm /> : <Home />} />
+          <Suspense fallback={<div className="spinner">Loading...</div>}>
 
-            <Route path="*" element={<NotFound />} />
+            <Routes>  
+        
+              <Route path="/" element={<Home/>} />
+              <Route path="/sign-up" element={<SignUp/>} />
+              <Route path="/login" element={<Login/>} />
 
-          </Routes>
+
+              {/*               
+              <Route path="/user-profile" element={<UserProfile />} />
+              <Route path="/add-task-button" element={loggedInUser ? <AddTaskButton /> : <Home />} />
+              <Route path="/add-task" element={loggedInUser ? <TodoForm /> : <Navigate to={'/'} />} /> */}
+
+              <Route element = {<ProtectedRoutes />}>
+                <Route path="/user-profile"  element={<UserProfile/>} />
+                <Route path="/add-task-button" element={<AddTaskButton />} />
+                <Route path="/add-task" element={<TodoForm />} />
+              </Route>
+
+              <Route path="*" element={<NotFound />} />
+
+            </Routes>
+
+          </Suspense>
 
 
         </TaskProvider>

@@ -9,18 +9,6 @@ const TaskList = () => {
 
     const {loggedInUser} = useContext(UserContext)
 
-    // const taskData = JSON.parse(localStorage.getItem("tasks") || "[]");
-
-    // if(taskData.length === 0){
-    //     return (
-    //         <div className="container mt-5">
-    //             <div className="alert alert-info text-center">
-    //                 No tasks available. Please add a task.
-    //             </div>
-    //         </div>
-    //     );
-    // }   
-
   return (
     <>
         {loggedInUser &&

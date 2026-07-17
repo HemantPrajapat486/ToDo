@@ -1,12 +1,17 @@
 import { useContext, useState } from "react";
 import UserContext from "../Context/UserContext";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import TaskContext from "../Context/TaskContext";
 
 const TodoForm = () => {
+
+  const location = useLocation();
+
+  const editingTask = location.state
+
   const { loggedInUser } = useContext(UserContext);
 
-  const { addTask } = useContext(TaskContext);
+  const { addTask , updateTask } = useContext(TaskContext);
 
   const navigate = useNavigate();
 
@@ -100,16 +105,7 @@ const TodoForm = () => {
   const handleAddTask = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
 
-    // console.log("Adding task:");
-    // if(editingTask){
-    //   console.log(editingTask)
-    //   updateTask(taskData);
-    //   setEditingTask(taskData);
-    // }
-    // else{
-    //   console.log("Adding New task called:");
-    //   addTask(taskData);
-    // }
+    console.log("Edit Task :" , editingTask);
 
     if (!validateForm()) {
       alert("Please fix the errors in the form before submitting.");
@@ -117,11 +113,21 @@ const TodoForm = () => {
       return;
     }
 
-    addTask(taskData); // Call the addTask function from context to add the task
+    if(editingTask){
+      console.log("Editing Task :" ,editingTask);
+      console.log("Current Task :" ,taskData);
+      updateTask(taskData);
+    }
+    else{
+      console.log("Inside Add Task")
+      addTask(taskData);
+    }
 
-    const Tasks = JSON.parse(localStorage.getItem("tasks") || "[]");
-    Tasks.push(taskData);
-    localStorage.setItem("tasks", JSON.stringify(Tasks));
+    // addTask(taskData); // Call the addTask function from context to add the task
+
+    // const Tasks = JSON.parse(localStorage.getItem("tasks") || "[]");
+    // Tasks.push(taskData);
+    // localStorage.setItem("tasks", JSON.stringify(Tasks));
 
     alert("Task added successfully!");
     setTaskData({
@@ -291,7 +297,7 @@ const TodoForm = () => {
                   className="btn btn-success w-100"
                   onClick={handleAddTask}
                 >
-                  Add Task
+                  {editingTask ? "Update Task" : "Add New Task"}
                 </button>
               </form>
             </div>
